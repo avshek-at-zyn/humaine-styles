@@ -11593,7 +11593,9 @@ a.pp-pin-btn { display: inline-flex; align-items: center; justify-content: cente
 @media (prefers-reduced-motion: reduce) { .hm-lockup > * { animation: none; } }
 /* Chat home: the head mark above the live lockup (it was one picture). */
 :root[data-platform="mobile"] .chat-identifier-wrap:has(.chat-lockup) { flex-direction: column; }
-:root[data-platform="mobile"] .chat-identifier-img--mark { width: 132px; }
+:root[data-platform="mobile"] .chat-identifier-img--mark { width: 108px; }
 :root[data-platform="mobile"] .chat-lockup { position: relative; z-index: 1; margin-top: 6px; }
 /* Sign up on the web sheet: the mark and the lockup, smaller. */
 :root[data-platform="mobile"] .sw-hero { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+/* Chat home: a smaller wordmark, the tagline kept at its size. */
+:root[data-platform="mobile"] .chat-lockup .hm-lockup-tagline { font-size: 10px; }
