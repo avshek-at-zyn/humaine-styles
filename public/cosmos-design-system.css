@@ -2049,7 +2049,7 @@ a {
   border-top: 1px solid rgba(255,255,255,0.04); flex-shrink: 0;
   display: flex; flex-direction: column; align-items: center;
 }
-.hc-disclaimer { text-align: center; font-size: 12.5px; line-height: 1.45; color: rgba(255, 255, 255, 0.72); margin: 10px 0 0; }
+.hc-disclaimer { text-align: center; font-size: 12.5px; line-height: 1.45; color: rgba(255, 255, 255, 0.55); margin: 10px 0 0; }
 
 /* Messages list */
 .hc-messages {
@@ -10639,12 +10639,16 @@ a.pp-pin-btn { display: inline-flex; align-items: center; justify-content: cente
 
 /* Under the composer, once a conversation has started. */
 .chat-disclaimer {
-  margin: 10px 20px 0;
+  margin: 0 20px;
+  padding-bottom: max(12px, env(safe-area-inset-bottom));
   text-align: center;
   font-size: 12px;
   line-height: 1.45;
-  color: rgba(255, 255, 255, 0.72);
+  color: rgba(255, 255, 255, 0.55);
 }
+/* With the line under it, the message box gives up its bottom space: the
+   line sits just below the box, and the safe area goes under the line. */
+:root[data-platform="mobile"] .ci-wrap:has(~ .chat-disclaimer) { padding-bottom: 8px; }
 
 /* ── §77 Editing what you sent, and what is waiting ──
    The editor replaces the bubble rather than sitting under it, and a message
