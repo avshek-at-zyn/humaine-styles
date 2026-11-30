@@ -8258,6 +8258,15 @@ a.pp-pin-btn { display: inline-flex; align-items: center; justify-content: cente
 
 :root[data-platform="mobile"] .drawer-profile-item--danger { color: #fca5a5; }
 
+/* Refer a friend: the one item with a badge, so the offer is read before the tap. */
+:root[data-platform="mobile"] .drawer-profile-item--refer { color: #fff; }
+:root[data-platform="mobile"] .drawer-profile-item--refer svg { opacity: 0.9; color: #c3ccff; }
+:root[data-platform="mobile"] .drawer-refer-label { flex: 1; }
+:root[data-platform="mobile"] .drawer-refer-badge {
+  padding: 3px 8px; border-radius: 999px; background: var(--gradient-btn);
+  font-size: 11px; font-weight: 700; color: #fff; white-space: nowrap;
+}
+
 :root[data-platform="mobile"] .drawer-profile-divider {
   height: 1px;
   background: rgba(255,255,255,0.08);
@@ -11765,3 +11774,119 @@ a.pp-pin-btn { display: inline-flex; align-items: center; justify-content: cente
 :root[data-platform="mobile"] .chat-identifier-img--mark { width: 120px; }
 /* Sign up on the web sheet: the mark and the lockup, smaller. */
 :root[data-platform="mobile"] .sw-hero { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+
+
+/* ── Refer a friend ─────────────────────────────────────────────────────
+   Give a month, get a month. Two passes, one for each of you, over a soft
+   glow; then the offer, how many invites are left, the link in a dashed
+   stub, who has joined, and Share pinned at the foot. */
+:root[data-platform="mobile"] .rf-screen { padding-bottom: calc(110px + env(safe-area-inset-bottom)); }
+:root[data-platform="mobile"] .rf-art { position: relative; height: 228px; margin-top: 6px; flex-shrink: 0; }
+:root[data-platform="mobile"] .rf-glow {
+  position: absolute; left: 50%; top: 50%; width: 270px; height: 170px; transform: translate(-50%, -50%);
+  border-radius: 50%; background: radial-gradient(closest-side, rgba(118,138,255,0.28), rgba(118,138,255,0));
+}
+:root[data-platform="mobile"] .rf-pass {
+  position: absolute; width: 196px; height: 122px; box-sizing: border-box; padding: 15px 17px;
+  border-radius: 18px; display: flex; flex-direction: column; justify-content: space-between;
+}
+:root[data-platform="mobile"] .rf-pass--you {
+  left: calc(50% - 160px); top: 38px; transform: rotate(-9deg);
+  background: linear-gradient(135deg, #2a2f6e 0%, #1a1d45 100%); border: 1px solid rgba(181,183,246,0.35);
+  animation: rf-in-you 520ms cubic-bezier(0.05, 0.7, 0.1, 1) both;
+}
+:root[data-platform="mobile"] .rf-pass--friend {
+  left: calc(50% - 36px); top: 66px; transform: rotate(7deg);
+  background: var(--gradient-btn); box-shadow: 0 18px 40px rgba(0,0,0,0.45);
+  animation: rf-in-friend 520ms cubic-bezier(0.05, 0.7, 0.1, 1) 90ms both;
+}
+@keyframes rf-in-you { from { opacity: 0; transform: translateY(14px) rotate(-4deg); } to { opacity: 1; transform: rotate(-9deg); } }
+@keyframes rf-in-friend { from { opacity: 0; transform: translateY(14px) rotate(2deg); } to { opacity: 1; transform: rotate(7deg); } }
+:root[data-platform="mobile"] .rf-pass-for { font-size: 10.5px; font-weight: 700; letter-spacing: 1.4px; color: #B5B7F6; }
+:root[data-platform="mobile"] .rf-pass--friend .rf-pass-for { color: rgba(255,255,255,0.92); }
+:root[data-platform="mobile"] .rf-pass-month { font-family: 'Koh Santepheap', Georgia, serif; font-weight: 700; font-size: 32px; line-height: 1; color: #fff; }
+:root[data-platform="mobile"] .rf-pass-on { font-size: 12px; color: rgba(255,255,255,0.72); }
+:root[data-platform="mobile"] .rf-pass--friend .rf-pass-on { color: rgba(255,255,255,0.92); }
+:root[data-platform="mobile"] .rf-bit { position: absolute; }
+:root[data-platform="mobile"] .rf-bit--a { left: calc(50% - 178px); top: 22px; width: 8px; height: 8px; border-radius: 50%; background: var(--brand-pink); }
+:root[data-platform="mobile"] .rf-bit--b { left: calc(50% + 134px); top: 26px; width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--brand-pink); }
+:root[data-platform="mobile"] .rf-bit--c { left: calc(50% - 146px); top: 192px; width: 14px; height: 14px; border-radius: 4px; background: var(--primary-300); transform: rotate(20deg); }
+:root[data-platform="mobile"] .rf-bit--d { left: calc(50% + 46px); top: 54px; width: 9px; height: 9px; border-radius: 50%; background: #fff; }
+
+:root[data-platform="mobile"] .rf-copy { padding: 4px 28px 0; text-align: center; }
+:root[data-platform="mobile"] .rf-title { margin: 0; font-size: 23px; line-height: 1.25; font-weight: 700; color: #fff; }
+:root[data-platform="mobile"] .rf-sub { margin: 10px 0 0; font-size: 15px; line-height: 1.5; color: rgba(255,255,255,0.74); }
+
+:root[data-platform="mobile"] .rf-left { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 18px 20px 0; font-size: 14px; color: rgba(255,255,255,0.74); }
+:root[data-platform="mobile"] .rf-left strong { color: #fff; font-weight: 700; }
+:root[data-platform="mobile"] .rf-slots { display: flex; gap: 5px; }
+:root[data-platform="mobile"] .rf-slot { width: 22px; height: 6px; border-radius: 3px; background: var(--gradient-btn); }
+:root[data-platform="mobile"] .rf-slot.is-used { background: rgba(255,255,255,0.16); }
+
+:root[data-platform="mobile"] .rf-link {
+  display: flex; align-items: center; gap: 10px; margin: 16px 20px 0; padding: 12px 12px 12px 18px;
+  border-radius: 18px; border: 1.5px dashed rgba(150,165,255,0.5);
+}
+:root[data-platform="mobile"] .rf-link.is-full { opacity: 0.5; }
+:root[data-platform="mobile"] .rf-link-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+:root[data-platform="mobile"] .rf-link-label { font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: var(--primary-300); }
+:root[data-platform="mobile"] .rf-link-addr { font-family: var(--font-mono); font-size: 13px; line-height: 1.45; color: #fff; user-select: all; -webkit-user-select: all; }
+:root[data-platform="mobile"] .rf-copy-btn {
+  flex-shrink: 0; display: flex; align-items: center; gap: 6px; height: 44px; padding: 0 15px;
+  border: none; border-radius: 12px; background: rgba(150,165,255,0.16); color: #c3ccff;
+  font-family: var(--font); font-size: 14px; font-weight: 700; cursor: pointer; transition: background 0.15s, transform 0.1s;
+}
+:root[data-platform="mobile"] .rf-copy-btn:active { transform: scale(0.97); }
+:root[data-platform="mobile"] .rf-copy-btn.is-copied { background: rgba(94,224,160,0.16); color: #7ee8b4; }
+:root[data-platform="mobile"] .rf-copy-btn:disabled { cursor: default; }
+:root[data-platform="mobile"] .rf-status { min-height: 18px; margin: 8px 20px 0; text-align: center; font-size: 13px; color: rgba(255,255,255,0.7); }
+
+:root[data-platform="mobile"] .rf-joined { margin: 6px 20px 0; border-radius: 18px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07); }
+:root[data-platform="mobile"] .rf-joined-toggle {
+  width: 100%; min-height: 60px; display: flex; align-items: center; gap: 12px; padding: 12px 16px;
+  border: none; background: none; color: inherit; font-family: var(--font); text-align: left; cursor: pointer;
+}
+:root[data-platform="mobile"] .rf-joined-count {
+  width: 36px; height: 36px; flex-shrink: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  background: var(--gradient-btn); color: #fff; font-size: 15px; font-weight: 700;
+}
+:root[data-platform="mobile"] .rf-joined-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+:root[data-platform="mobile"] .rf-joined-head { font-size: 14.5px; font-weight: 600; color: #fff; }
+:root[data-platform="mobile"] .rf-earned { font-size: 12.5px; font-weight: 600; color: #7ee8b4; }
+:root[data-platform="mobile"] .rf-joined-chev { flex-shrink: 0; color: rgba(255,255,255,0.6); transition: transform 0.2s cubic-bezier(0.2, 0, 0, 1); }
+:root[data-platform="mobile"] .rf-joined.is-open .rf-joined-chev { transform: rotate(180deg); }
+:root[data-platform="mobile"] .rf-joined-empty { margin: 0; padding: 16px; font-size: 13.5px; line-height: 1.5; color: rgba(255,255,255,0.6); }
+:root[data-platform="mobile"] .rf-joined-list { list-style: none; margin: 0 16px; padding: 0 0 6px; display: flex; flex-direction: column; border-top: 1px solid rgba(255,255,255,0.07); animation: rf-list-in 0.2s ease-out; }
+@keyframes rf-list-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+:root[data-platform="mobile"] .rf-friend { display: flex; align-items: center; gap: 12px; padding: 10px 0; }
+:root[data-platform="mobile"] .rf-friend + .rf-friend { border-top: 1px solid rgba(255,255,255,0.07); }
+:root[data-platform="mobile"] .rf-friend-avatar {
+  width: 36px; height: 36px; flex-shrink: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  background: rgba(150,165,255,0.16); color: #c3ccff; font-size: 13px; font-weight: 700;
+}
+:root[data-platform="mobile"] .rf-friend-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+:root[data-platform="mobile"] .rf-friend-name { font-size: 14.5px; font-weight: 600; color: #fff; }
+:root[data-platform="mobile"] .rf-friend-when { font-size: 12.5px; color: rgba(255,255,255,0.6); }
+:root[data-platform="mobile"] .rf-friend-state { flex-shrink: 0; max-width: 112px; text-align: right; font-size: 12px; font-weight: 600; line-height: 1.3; }
+:root[data-platform="mobile"] .rf-friend-state--added { color: #7ee8b4; }
+:root[data-platform="mobile"] .rf-friend-state--waiting { color: #fcd34d; }
+
+:root[data-platform="mobile"] .rf-terms { margin: 18px 20px 0; }
+:root[data-platform="mobile"] .rf-terms-head { margin: 0 0 6px; font-size: 14px; font-weight: 700; color: rgba(255,255,255,0.86); }
+:root[data-platform="mobile"] .rf-terms-body { margin: 0; font-size: 13.5px; line-height: 1.55; color: rgba(255,255,255,0.6); }
+
+:root[data-platform="mobile"] .rf-foot {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 2;
+  padding: 18px 20px calc(18px + env(safe-area-inset-bottom));
+  background: linear-gradient(180deg, rgba(9,11,20,0) 0%, #090b14 34%);
+}
+:root[data-platform="mobile"] .rf-share {
+  width: 100%; height: 54px; border: none; border-radius: 16px; background: var(--gradient-btn);
+  color: #fff; font-family: var(--font); font-size: 17px; font-weight: 700; cursor: pointer; transition: transform 0.1s, opacity 0.15s;
+}
+:root[data-platform="mobile"] .rf-share:active { transform: scale(0.98); }
+:root[data-platform="mobile"] .rf-share:disabled { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.4); cursor: default; }
+@media (prefers-reduced-motion: reduce) {
+  :root[data-platform="mobile"] .rf-pass--you, :root[data-platform="mobile"] .rf-pass--friend, :root[data-platform="mobile"] .rf-joined-list { animation: none; }
+  :root[data-platform="mobile"] .rf-joined-chev { transition: none; }
+}
