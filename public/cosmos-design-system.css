@@ -11904,3 +11904,8 @@ a.pp-pin-btn { display: inline-flex; align-items: center; justify-content: cente
 /* PIN fields: dots drawn by CSS, so the field is plain text and never offered
    to iOS Passwords or a password manager as a password. See lib/pinInput.ts. */
 :root[data-platform="mobile"] .pin-masked { -webkit-text-security: disc; }
+
+/* Outcome illustrations: the clay pictures that replace the generic green
+   tick on the done screens and the MFA sheet. */
+:root[data-platform="mobile"] .sp-done-illo { display: block; width: 148px; height: 148px; margin: 0 auto 6px; }
+:root[data-platform="mobile"] .ps-success-illo { display: block; width: 120px; height: 120px; margin: 0 auto 4px; }
