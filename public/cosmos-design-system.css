@@ -9212,15 +9212,12 @@ a.pp-pin-btn { display: inline-flex; align-items: center; justify-content: cente
 
 :root[data-platform="mobile"] .identifier-lottie svg { display: block; }
 
-/* Zyn Global on Sign in: top left and quiet, as on the web's brand panel. */
+/* Zyn Global on Sign in: the mark alone, small, top centre. */
 :root[data-platform="mobile"] .si-zyn {
-  position: absolute;
-  top: calc(env(safe-area-inset-top, 0px) + 18px);
-  left: 20px;
-  z-index: 2;
-  height: 15px;
+  flex-shrink: 0;
+  margin: 24px 0 auto;   /* top of the screen; the rest stays at the foot */
+  height: 30px;
   width: auto;
-  opacity: 0.5;
   pointer-events: none;
   user-select: none;
 }
