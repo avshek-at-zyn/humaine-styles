@@ -5232,6 +5232,39 @@ a.pp-pin-btn { display: inline-flex; align-items: center; justify-content: cente
   line-height: 1.6;
   max-width: 320px;
 }
+/* Contact support: the address with a tap to copy it */
+.fp-support-illo-m { display: block; margin-bottom: 22px; line-height: 0; }
+.fp-email-copy-m {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 22px;
+  padding: 13px 14px 13px 18px;
+  min-height: 48px;
+  background: rgba(155,142,248,0.08);
+  border: 1px solid rgba(155,142,248,0.22);
+  border-radius: 14px;
+  color: #fff;
+  font-family: var(--font);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.16s ease, border-color 0.16s ease, transform 0.1s ease;
+}
+.fp-email-copy-m:active { transform: scale(0.98); background: rgba(155,142,248,0.14); }
+.fp-email-copy-m.copied { border-color: rgba(74,222,128,0.45); }
+.fp-email-copy-icon { display: inline-flex; color: #c8bfff; }
+.fp-email-copy-m.copied .fp-email-copy-icon { color: #4ade80; }
+.fp-email-copy-state {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0; right: 0;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #4ade80;
+}
 .fp-note-m {
   display: flex;
   align-items: flex-start;
