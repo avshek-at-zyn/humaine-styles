@@ -11900,3 +11900,7 @@ a.pp-pin-btn { display: inline-flex; align-items: center; justify-content: cente
   :root[data-platform="mobile"] .rf-pass--you, :root[data-platform="mobile"] .rf-pass--friend, :root[data-platform="mobile"] .rf-joined-list { animation: none; }
   :root[data-platform="mobile"] .rf-joined-chev { transition: none; }
 }
+
+/* PIN fields: dots drawn by CSS, so the field is plain text and never offered
+   to iOS Passwords or a password manager as a password. See lib/pinInput.ts. */
+:root[data-platform="mobile"] .pin-masked { -webkit-text-security: disc; }
