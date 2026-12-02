@@ -11953,3 +11953,32 @@ a.pp-pin-btn { display: inline-flex; align-items: center; justify-content: cente
   font-size: 15px;
   font-weight: 600;
 }
+
+/* Last four digits of the mobile number (Forgot PIN). The front of the number
+   masked and dimmed, the last four places open on the PIN's gradient line. */
+:root[data-platform="mobile"] .l4-m { flex: 1; min-width: 0; }
+:root[data-platform="mobile"] .l4-label-m { display: block; margin-bottom: 10px; font-size: 13px; font-weight: 500; color: var(--text-secondary); font-family: var(--font); }
+:root[data-platform="mobile"] .l4-row-m { position: relative; display: flex; align-items: flex-end; gap: 14px; min-height: 52px; padding: 0 4px; }
+:root[data-platform="mobile"] .l4-mask-m { font-family: var(--font); font-size: 24px; font-weight: 700; letter-spacing: 3px; color: rgba(255,255,255,0.3); padding-bottom: 9px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+:root[data-platform="mobile"] .l4-slots-m { display: flex; gap: 10px; }
+:root[data-platform="mobile"] .l4-slot-m {
+  position: relative; width: 30px; height: 44px;
+  display: flex; align-items: flex-end; justify-content: center; padding-bottom: 10px;
+  font-family: var(--font); font-size: 26px; font-weight: 700; color: #fff; font-variant-numeric: tabular-nums;
+}
+:root[data-platform="mobile"] .l4-slot-m::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; border-radius: 1px;
+  background: rgba(255,255,255,0.18); transition: background 0.16s ease, transform 0.16s ease;
+}
+:root[data-platform="mobile"] .l4-slot-m.filled::after { background: linear-gradient(90deg, var(--primary-400), var(--primary-300)); }
+:root[data-platform="mobile"] .l4-slot-m.active::after { background: linear-gradient(90deg, var(--primary-400), var(--brand-pink)); transform: scaleY(1.5); }
+:root[data-platform="mobile"] .l4-caret-m { position: absolute; bottom: 12px; left: 50%; width: 2px; height: 24px; margin-left: -1px; border-radius: 1px; background: var(--primary-300); animation: l4-blink-m 1s steps(1) infinite; }
+@keyframes l4-blink-m { 50% { opacity: 0; } }
+:root[data-platform="mobile"] .l4-input-m { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; font-size: 16px; color: transparent; caret-color: transparent; background: none; border: none; }
+:root[data-platform="mobile"] .l4-m--error .l4-slot-m::after { background: #ef4444; }
+:root[data-platform="mobile"] .l4-m--disabled { opacity: 0.55; }
+@media (prefers-reduced-motion: reduce) { :root[data-platform="mobile"] .l4-caret-m { animation: none; } }
+:root[data-platform="mobile"] .l4-head-m { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+:root[data-platform="mobile"] .l4-head-m .l4-label-m { margin-bottom: 0; }
+:root[data-platform="mobile"] .l4-action-m { display: inline-flex; align-items: center; gap: 5px; min-height: 32px; padding: 0 12px; border-radius: 999px; border: 1px solid rgba(155,142,248,0.35); background: rgba(155,142,248,0.12); color: #c8bfff; font-family: var(--font); font-size: 13px; font-weight: 600; cursor: pointer; }
+:root[data-platform="mobile"] .l4-action-m:active { transform: scale(0.97); }
