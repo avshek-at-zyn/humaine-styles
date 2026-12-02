@@ -11942,3 +11942,14 @@ a.pp-pin-btn { display: inline-flex; align-items: center; justify-content: cente
    tick on the done screens and the MFA sheet. */
 :root[data-platform="mobile"] .sp-done-illo { display: block; width: 148px; height: 148px; margin: 0 auto 6px; }
 :root[data-platform="mobile"] .ps-success-illo { display: block; width: 120px; height: 120px; margin: 0 auto 4px; }
+
+/* Forgot PIN: a text button under the primary, with a full-size tap target */
+:root[data-platform="mobile"] .fp-text-btn-m {
+  display: block;
+  align-self: center;
+  margin: 4px auto 0;
+  min-height: 44px;
+  padding: 0 16px;
+  font-size: 15px;
+  font-weight: 600;
+}
