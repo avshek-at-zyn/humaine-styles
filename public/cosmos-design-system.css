@@ -12343,3 +12343,25 @@ a.pp-pin-btn { display: inline-flex; align-items: center; justify-content: cente
 :root[data-platform="mobile"] .ss-segmented--ranges { display: grid; grid-template-columns: repeat(6, 1fr); }
 :root[data-platform="mobile"] .ss-segmented--ranges .ss-segment { grid-column: span 2; }
 :root[data-platform="mobile"] .ss-segmented--ranges .ss-segment:nth-child(n + 4) { grid-column: span 3; }
+
+/* Deleting an account: plain bullets, like the app's other lists, rather
+   than a mark for each point. */
+:root[data-platform="mobile"] .dl-plain { list-style: disc; padding-left: 20px; }
+:root[data-platform="mobile"] .dl-plain li { display: list-item; }
+:root[data-platform="mobile"] .dl-plain li::marker { color: rgba(255,255,255,0.45); }
+
+/* Billing: more than one card. Add new method sits top right of the Payment
+   details card, level with its title, as on the web. */
+:root[data-platform="mobile"] .bp-card-head-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+:root[data-platform="mobile"] .bp-add-method { flex-shrink: 0; padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.04); color: var(--text-primary); font-family: var(--font); font-size: 12.5px; font-weight: 600; cursor: pointer; }
+:root[data-platform="mobile"] .bp-add-method:active { background: rgba(255,255,255,0.09); }
+:root[data-platform="mobile"] .bp-method-num { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+:root[data-platform="mobile"] .bp-default-chip { padding: 2px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 600; letter-spacing: 0.2px; color: #b8c4ff; background: rgba(82,113,255,0.16); border: 1px solid rgba(82,113,255,0.35); }
+:root[data-platform="mobile"] .bp-method.bp-method--other { flex-direction: column; align-items: stretch; gap: 10px; cursor: default; }
+:root[data-platform="mobile"] .bp-method-row { display: flex; align-items: center; gap: 12px; }
+:root[data-platform="mobile"] .bp-method-actions { display: flex; justify-content: flex-end; gap: 18px; }
+:root[data-platform="mobile"] .bp-method-link { background: none; border: none; padding: 4px 0; font-family: var(--font); font-size: 13px; font-weight: 600; color: var(--text-secondary); cursor: pointer; }
+:root[data-platform="mobile"] .bp-method-link--primary { color: #9fb0ff; }
+
+/* A setting still to be decided, flagged beside its name, as on the web. */
+:root[data-platform="mobile"] .bp-tbc { margin-left: 6px; font-size: 11.5px; font-weight: 600; color: #ff6b6b; }
