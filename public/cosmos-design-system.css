@@ -5298,6 +5298,8 @@ a.pp-pin-btn { display: inline-flex; align-items: center; justify-content: cente
 /* ============================================================
    §53 MOBILE — FORGOT PASSWORD FLOW
    ============================================================ */
+/* The PIN rules under a new PIN in Forgot PIN, as on sign-up. */
+.fp-pin-req-m { margin-top: 10px; }
 .fp-err-m {
   font-size: 12.5px;
   color: var(--error-text);
@@ -6414,6 +6416,7 @@ a.pp-pin-btn { display: inline-flex; align-items: center; justify-content: cente
 
 :root[data-platform="mobile"] .ss-segmented {
   display: flex;
+  flex-wrap: wrap;
   gap: 4px;
   padding: 4px;
   border-radius: 12px;
@@ -12308,3 +12311,8 @@ a.pp-pin-btn { display: inline-flex; align-items: center; justify-content: cente
 /* Whose account the authenticator code unlocks, under the subtitle (as the web). */
 :root[data-platform="mobile"] .mfa-account-m { margin: -4px 0 16px; font-size: 14px; color: rgba(255, 255, 255, 0.6); font-family: var(--font); }
 :root[data-platform="mobile"] .mfa-account-m strong { color: rgba(255, 255, 255, 0.92); font-weight: 600; }
+
+/* Five time ranges do not fit one row on a phone: three, then two wider. */
+:root[data-platform="mobile"] .ss-segmented--ranges { display: grid; grid-template-columns: repeat(6, 1fr); }
+:root[data-platform="mobile"] .ss-segmented--ranges .ss-segment { grid-column: span 2; }
+:root[data-platform="mobile"] .ss-segmented--ranges .ss-segment:nth-child(n + 4) { grid-column: span 3; }
