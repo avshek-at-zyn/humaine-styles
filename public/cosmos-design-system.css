@@ -12349,7 +12349,7 @@ a.pp-pin-btn { display: inline-flex; align-items: center; justify-content: cente
    than a mark for each point. */
 :root[data-platform="mobile"] .dl-plain { list-style: disc; padding-left: 20px; }
 :root[data-platform="mobile"] .dl-plain li { display: list-item; }
-:root[data-platform="mobile"] .dl-plain li::marker { color: rgba(255,255,255,0.45); }
+:root[data-platform="mobile"] .dl-plain li::marker { color: var(--error-text); }
 
 /* Billing: more than one card. Add new method sits top right of the Payment
    details card, level with its title, as on the web. */
