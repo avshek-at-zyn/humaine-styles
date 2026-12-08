@@ -4085,6 +4085,7 @@ a.pp-pin-btn { display: inline-flex; align-items: center; justify-content: cente
 :root[data-platform="mobile"] .dn-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; margin-top: 5px; }
 :root[data-platform="mobile"] .dn-row--signup  .dn-dot { background: #4f6bff; }
 :root[data-platform="mobile"] .dn-row--active  .dn-dot { background: #1e9e5a; }
+:root[data-platform="mobile"] .dn-row--onboarding .dn-dot { background: #0b8fa8; }
 :root[data-platform="mobile"] .dn-row--expired .dn-dot { background: #d93025; }
 :root[data-platform="mobile"] .dn-row--due     .dn-dot { background: #e8a400; }
 :root[data-platform="mobile"] .dn-row--deleted .dn-dot { background: #6b4fd8; }
@@ -12365,3 +12366,1320 @@ a.pp-pin-btn { display: inline-flex; align-items: center; justify-content: cente
 
 /* A setting still to be decided, flagged beside its name, as on the web. */
 :root[data-platform="mobile"] .bp-tbc { margin-left: 6px; font-size: 11.5px; font-weight: 600; color: #ff6b6b; }
+
+
+/* ============================================================
+   ONBOARDING — relationship building (pages/Onboarding.tsx)
+   Ported from the web's EmailOnboarding.css and HeadLockup.css,
+   so the two apps draw it the same.
+   ============================================================ */
+/* Head mark + humAIne CoThink in type. Sizes follow --hl-size (the wordmark). */
+.head-lockup {
+  --hl-size: 17px;
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--hl-size) * 0.5);
+}
+.head-lockup-mark {
+  height: calc(var(--hl-size) * 2.25);
+  width: auto;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+.head-lockup-type.hm-lockup { align-items: flex-start; text-align: left; }
+.head-lockup-type.hm-lockup > * { animation: none; }
+.head-lockup-type .hm-lockup-tagline { margin-top: 0; font-size: calc(var(--hl-size) * 0.62); }
+
+[data-theme="light"] .head-lockup-type .hm-lockup-mark,
+[data-theme="light"] .head-lockup-type .hm-lockup-product { color: #5a4fd0; }
+[data-theme="light"] .head-lockup-type .hm-lockup-ai { color: #3d5afe; }
+[data-theme="light"] .head-lockup-type .hm-lockup-tagline { color: #5c5f7a; }
+
+/* ══════════════════════════════════════
+   EMAIL ONBOARDING — Jitter-style
+   ══════════════════════════════════════ */
+
+/* ── Root ── */
+.eo-root {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 20% 10%, rgba(82, 113, 255, 0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 85%, rgba(100, 70, 200, 0.07) 0%, transparent 50%),
+    linear-gradient(160deg, #01020a 0%, #040610 50%, #050410 100%);
+  font-family: var(--font-body);
+}
+
+/* ── Ambient orbs ── */
+.eo-bg-orbs {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.eo-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: 0.07;
+}
+
+.eo-orb--1 {
+  width: 560px; height: 560px;
+  background: radial-gradient(circle, #3a5aff, transparent 70%);
+  top: -140px; left: -120px;
+  animation: eo-orb-drift 18s ease-in-out infinite;
+}
+.eo-orb--2 {
+  width: 440px; height: 440px;
+  background: radial-gradient(circle, #5a3db0, transparent 70%);
+  bottom: -100px; right: -100px;
+  animation: eo-orb-drift 22s ease-in-out infinite reverse;
+}
+.eo-orb--3 {
+  width: 260px; height: 260px;
+  background: radial-gradient(circle, #1a6080, transparent 70%);
+  top: 40%; left: 60%;
+  animation: eo-orb-drift 14s ease-in-out infinite 4s;
+}
+
+@keyframes eo-orb-drift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33%       { transform: translate(40px, -30px) scale(1.08); }
+  66%       { transform: translate(-20px, 40px) scale(0.95); }
+}
+
+/* ── Starfield ── */
+.eo-stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+/* Smaller, dimmer stars — slow twinkle */
+.eo-stars::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 1px; height: 1px;
+  background: transparent;
+  border-radius: 50%;
+  box-shadow:
+    120px  48px rgba(255,255,255,0.35),
+    285px 190px rgba(255,255,255,0.25),
+    440px  85px rgba(255,255,255,0.30),
+    610px 265px rgba(255,255,255,0.20),
+    790px  55px rgba(255,255,255,0.30),
+    960px 210px rgba(255,255,255,0.25),
+   1110px 130px rgba(255,255,255,0.30),
+   1270px 300px rgba(255,255,255,0.20),
+    55px  390px rgba(255,255,255,0.25),
+   220px  530px rgba(255,255,255,0.20),
+   390px  440px rgba(255,255,255,0.30),
+   560px  600px rgba(255,255,255,0.20),
+   720px  400px rgba(255,255,255,0.25),
+   880px  510px rgba(255,255,255,0.20),
+  1050px  370px rgba(255,255,255,0.25),
+  1200px  490px rgba(255,255,255,0.20),
+    45px  710px rgba(255,255,255,0.25),
+   200px  820px rgba(255,255,255,0.20),
+   370px  680px rgba(255,255,255,0.25),
+   530px  840px rgba(255,255,255,0.20),
+   700px  760px rgba(255,255,255,0.20),
+   860px  620px rgba(255,255,255,0.25),
+  1010px  800px rgba(255,255,255,0.20),
+  1160px  700px rgba(255,255,255,0.25),
+  1320px  760px rgba(255,255,255,0.20);
+  animation: eo-star-twinkle 7s ease-in-out infinite;
+}
+
+/* Slightly brighter accent stars — offset twinkle */
+.eo-stars::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 1px; height: 1px;
+  background: transparent;
+  border-radius: 50%;
+  box-shadow:
+    75px  160px rgba(255,255,255,0.50),
+   240px   72px rgba(255,255,255,0.45),
+   490px  320px rgba(255,255,255,0.45),
+   670px  140px rgba(255,255,255,0.40),
+   850px  360px rgba(255,255,255,0.45),
+  1030px  100px rgba(255,255,255,0.40),
+  1190px  260px rgba(255,255,255,0.45),
+  1360px  420px rgba(255,255,255,0.40),
+   150px  480px rgba(255,255,255,0.45),
+   340px  620px rgba(255,255,255,0.40),
+   590px  550px rgba(255,255,255,0.45),
+   780px  680px rgba(255,255,255,0.40),
+   940px  580px rgba(255,255,255,0.45),
+  1100px  640px rgba(255,255,255,0.40),
+   110px  870px rgba(255,255,255,0.40),
+   420px  780px rgba(255,255,255,0.45),
+   660px  890px rgba(255,255,255,0.40),
+   900px  820px rgba(255,255,255,0.40),
+  1230px  840px rgba(255,255,255,0.45);
+  animation: eo-star-twinkle 9s ease-in-out infinite 3s;
+}
+
+@keyframes eo-star-twinkle {
+  0%, 100% { opacity: 0.6; }
+  50%       { opacity: 1; }
+}
+
+/* ── Floating icons ── */
+.eo-floaters {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.eo-floater {
+  position: absolute;
+  color: rgba(255,255,255,0.12);
+  animation: eo-float 7s ease-in-out infinite;
+}
+
+.eo-floater--1 { top: 12%;  left: 6%;   animation-duration: 6.5s; animation-delay: 0s;    }
+.eo-floater--2 { top: 65%;  left: 5%;   animation-duration: 8s;   animation-delay: 1.8s;  }
+.eo-floater--3 { top: 18%;  right: 7%;  animation-duration: 5.5s; animation-delay: 0.6s;  }
+.eo-floater--4 { top: 72%;  right: 8%;  animation-duration: 9s;   animation-delay: 3.2s;  }
+.eo-floater--5 { top: 42%;  right: 4%;  animation-duration: 7.5s; animation-delay: 1.2s;  }
+.eo-floater--6 { bottom: 12%; left: 10%; animation-duration: 6s;  animation-delay: 2.5s;  }
+
+@keyframes eo-float {
+  0%, 100% { transform: translateY(0) rotate(0deg);   opacity: 0.12; }
+  50%       { transform: translateY(-18px) rotate(8deg); opacity: 0.22; }
+}
+
+/* ── Top bar ── */
+.eo-topbar {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 22px 40px 0;
+  flex-shrink: 0;
+}
+
+.eo-logo {
+  height: 54px;
+  width: auto;
+  object-fit: contain;
+  opacity: 0.9;
+}
+
+/* ── Step trail — planets on curved arc ── */
+.eo-trail {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  height: 180px;
+  flex-shrink: 0;
+}
+
+.eo-trail-svg {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 180px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* The step box is the planet alone — the label is lifted out of flow below
+   it. Otherwise translate(-50%,-50%) centres the icon+label pair, which
+   pushes the planet up and makes the curve cut above its middle. */
+.eo-trail-step {
+  position: absolute;
+  z-index: 1;          /* opaque planets occlude the line passing behind */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translate(-50%, -50%);
+}
+
+.eo-trail-step--active {
+  animation: eo-trail-pop 0.5s cubic-bezier(0.34, 1.5, 0.64, 1) both;
+}
+
+.eo-trail-step--done {
+  animation: eo-trail-pop 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes eo-trail-pop {
+  from { opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
+  to   { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+
+/* Planet size scales with the viewport, because the gap between steps is
+   13% of it. At fixed pixels the active planet and its label ran into their
+   neighbours as the screen narrowed. The glyph is a share of the planet, so
+   it follows for free. */
+.eo-trail-icon {
+  position: relative;
+  width: var(--eo-planet);
+  height: var(--eo-planet);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: width 0.35s cubic-bezier(0.34, 1.4, 0.64, 1),
+              height 0.35s cubic-bezier(0.34, 1.4, 0.64, 1),
+              background 0.35s ease,
+              box-shadow 0.35s ease;
+}
+
+.eo-trail-step--active .eo-trail-icon { --eo-planet: clamp(34px, 3.9vw, 56px); }
+.eo-trail-step--done   .eo-trail-icon { --eo-planet: clamp(22px, 2.5vw, 36px); }
+.eo-trail-step--future .eo-trail-icon { --eo-planet: clamp(16px, 1.8vw, 26px); }
+
+.eo-trail-icon > svg {
+  position: relative;
+  z-index: 2;
+  width: 40%;
+  height: 40%;
+}
+.eo-trail-step--done   .eo-trail-icon > svg { width: 42%; height: 42%; }
+.eo-trail-step--future .eo-trail-icon > svg { width: 46%; height: 46%; }
+
+/* Clay: a soft specular bloom sat above the sphere gradient. Kept as a
+   pseudo-element so the per-step colour can stay inline. */
+.eo-trail-icon--clay::before {
+  content: '';
+  position: absolute;
+  top: 9%;
+  left: 15%;
+  width: 46%;
+  height: 34%;
+  border-radius: 50%;
+  background: linear-gradient(165deg, rgba(255,255,255,0.75), rgba(255,255,255,0));
+  filter: blur(1.5px);
+  pointer-events: none;
+  z-index: 1;
+}
+.eo-trail-icon--dim::before { opacity: 0.5; }
+
+/* ── Orbit rings around the active planet ──
+   Tilted with rotateX so a circle reads as an orbital ellipse. */
+/* Centring must live on the element, not only in the keyframes — otherwise
+   the ring jumps half its own size down-right whenever the animation is
+   not running (reduced motion, or before it starts). The keyframes restate
+   the same translate because a transform animation replaces this one. */
+/* The ring has to clear the planet, not sit inside it. At 168% wide and
+   tilted 72° the ellipse stood 29px tall against a 56px sphere, so its
+   whole vertical span fell within the planet's radius — the moon never
+   rose above or below the surface and only ever showed at the left and
+   right edges. 260% wide at 60° makes the ellipse taller than the planet,
+   so the moon passes clearly over the top and behind the bottom. */
+/* Responsive, because the planet is a fixed size but the gap between steps
+   is 13% of the viewport — 250px at 1920, 187px at 1440, 133px at 1024. A
+   ring sized as one fixed multiple of the planet therefore sits right on a
+   monitor and looms on a laptop, which is the same ring taking a much
+   bigger share of the space around it.
+
+   Each tier holds the ring near 80% of the step spacing — the proportion
+   that reads correctly at 1920 — and flattens the tilt as it narrows. The
+   tilt buys back the height the narrowing costs, because the ellipse has
+   to stay taller than the planet or the moon stops clearing the sphere:
+
+     ellipse height = width × cos(tilt), and it must exceed the planet
+     (percentages resolve against a 76px box, not the 56px icon)
+
+   Size and tilt are custom properties so the keyframes restate the same
+   transform without every breakpoint needing its own copy of them. */
+.eo-orbit {
+  --orbit-size: 260%;
+  --orbit-tilt: 60deg;
+
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--orbit-size);
+  height: var(--orbit-size);
+  transform: translate(-50%, -50%) rotateX(var(--orbit-tilt));
+  border-radius: 50%;
+  border: 1px solid;
+  pointer-events: none;
+  z-index: 0;
+  animation: eo-orbit-spin 11s linear infinite;
+}
+
+@media (max-width: 1699px) { .eo-orbit { --orbit-size: 225%; --orbit-tilt: 60deg; } }
+@media (max-width: 1499px) { .eo-orbit { --orbit-size: 195%; --orbit-tilt: 60deg; } }
+@media (max-width: 1339px) { .eo-orbit { --orbit-size: 172%; --orbit-tilt: 55deg; } }
+@media (max-width: 1149px) { .eo-orbit { --orbit-size: 150%; --orbit-tilt: 46deg; } }
+@media (max-width:  959px) { .eo-orbit { --orbit-size: 132%; --orbit-tilt: 38deg; } }
+
+/* A moon riding the ring. Centred on the ring's path — top places it on
+   the circle's edge, the negative margins pull its own box back so the
+   dot's centre sits on the line rather than hanging off it. */
+.eo-orbit-moon {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  margin: -3.5px 0 0 -3.5px;
+  border-radius: 50%;
+}
+
+@keyframes eo-orbit-spin {
+  from { transform: translate(-50%, -50%) rotateX(var(--orbit-tilt)) rotateZ(0deg); }
+  to   { transform: translate(-50%, -50%) rotateX(var(--orbit-tilt)) rotateZ(360deg); }
+}
+
+/* ── Constellation specks scattered along the arc ── */
+.eo-trail-star {
+  position: absolute;
+  border-radius: 50%;
+  background: #fff;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  animation: eo-star-twinkle 4s ease-in-out infinite;
+}
+
+@keyframes eo-star-twinkle {
+  0%, 100% { opacity: 0.18; transform: translate(-50%, -50%) scale(1); }
+  50%      { opacity: 0.7;  transform: translate(-50%, -50%) scale(1.5); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eo-orbit, .eo-trail-star { animation: none; }
+}
+
+.eo-trail-label {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-top: 5px;
+  /* Capped to the step's share of the row so two labels can't overlap; the
+     ellipsis is better than two words on top of each other. */
+  max-width: 12vw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: clamp(7.5px, 0.68vw, 9px);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  font-family: var(--font-body);
+  text-align: center;
+}
+
+/* Sun — humAIne logo centred on the arc (t=0.5 → left 50%, top 91px) */
+.eo-trail-sun {
+  position: absolute;
+  left: 50%;
+  top: 91px;
+  transform: translate(-50%, -50%);
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.eo-trail-sun-glow {
+  position: absolute;
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(118,138,255,0.18) 0%, transparent 70%);
+  animation: eo-sun-breathe 3s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes eo-sun-breathe {
+  0%, 100% { transform: scale(1);    opacity: 0.7; }
+  50%       { transform: scale(1.18); opacity: 1;   }
+}
+
+.eo-trail-sun-img {
+  position: relative;
+  height: 64px;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 0 14px rgba(118,138,255,0.5));
+}
+
+/* ══════════════════════════════════════════
+   OLD ARC NAV (kept for reference, hidden)
+   ══════════════════════════════════════════ */
+
+.eo-arc-nav {
+  display: none;
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  flex-shrink: 0;
+  padding: 0 0 8px;
+}
+
+.eo-arc-container {
+  position: relative;
+  width: 100%;
+  height: 172px;
+  overflow: hidden;
+}
+
+.eo-arc-svg {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 130px;
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* ── Items pinned to valley-curve positions ──
+   Path: M 0,20 Q 500,180 1000,20
+   y(t) = 20 + 320t(1−t)
+
+   Role       left    t      y       icon-h   top = y − h/2
+   far-prev    5%    0.05   35.2     22px      24px
+   prev       20%    0.20   71.2     44px      49px
+   current    50%    0.50  100.0     80px      60px
+   next       80%    0.80   71.2     44px      49px
+   far-next   95%    0.95   35.2     22px      24px
+*/
+.eo-arc-item {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  transform: translateX(-50%);
+}
+
+.eo-arc-item--far-prev  { left: 5%;  top: 24px; opacity: 0.2;  }
+.eo-arc-item--prev      { left: 20%; top: 49px; opacity: 0.46; }
+.eo-arc-item--current   { left: 50%; top: 60px; opacity: 1;    }
+.eo-arc-item--next      { left: 80%; top: 49px; opacity: 0.46; }
+.eo-arc-item--far-next  { left: 95%; top: 24px; opacity: 0.2;  }
+
+.eo-arc-icon {
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.42s cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+
+.eo-arc-item--far-prev .eo-arc-icon,
+.eo-arc-item--far-next .eo-arc-icon {
+  width: 22px; height: 22px;
+  background: #0c0e1c;
+  border: 1px solid rgba(150, 163, 255, 0.18);
+  color: var(--primary-300);
+  opacity: 0.5;
+}
+
+.eo-arc-item--prev .eo-arc-icon,
+.eo-arc-item--next .eo-arc-icon {
+  width: 44px; height: 44px;
+  background: #0c0e1c;
+  border: 1.5px solid rgba(150, 163, 255, 0.25);
+  color: var(--primary-300);
+}
+
+.eo-arc-item--current .eo-arc-icon {
+  width: 80px; height: 80px;
+  background: #0c0e1c;
+  border: 2px solid rgba(150, 163, 255, 0.45);
+  color: var(--primary-300);
+  box-shadow:
+    0 0 0 10px rgba(82, 113, 255, 0.06),
+    0 10px 48px rgba(0,0,0,0.55);
+}
+
+.eo-arc-label {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-align: center;
+  line-height: 1.3;
+  max-width: 72px;
+  font-family: var(--font-body);
+  white-space: normal;
+}
+
+.eo-arc-item--current .eo-arc-label { color: rgba(255,255,255,0.68); }
+.eo-arc-item--prev    .eo-arc-label,
+.eo-arc-item--next    .eo-arc-label { color: rgba(255,255,255,0.26); }
+.eo-arc-item--far-prev .eo-arc-label,
+.eo-arc-item--far-next .eo-arc-label { display: none; }
+
+/* ── Light mode ── */
+[data-theme="light"] .eo-arc-item--current .eo-arc-icon {
+  background: #eef0f6;
+  border-color: rgba(0,0,0,0.16);
+  color: #111;
+  box-shadow: 0 0 0 10px rgba(0,0,0,0.03), 0 10px 40px rgba(0,0,0,0.1);
+}
+[data-theme="light"] .eo-arc-item--prev .eo-arc-icon,
+[data-theme="light"] .eo-arc-item--next .eo-arc-icon {
+  background: #eef0f6;
+  border-color: rgba(0,0,0,0.1);
+  color: rgba(0,0,0,0.4);
+}
+[data-theme="light"] .eo-arc-item--far-prev .eo-arc-icon,
+[data-theme="light"] .eo-arc-item--far-next .eo-arc-icon {
+  background: #eef0f6;
+  border-color: rgba(0,0,0,0.08);
+}
+[data-theme="light"] .eo-arc-item--current .eo-arc-label { color: rgba(0,0,0,0.68); }
+[data-theme="light"] .eo-arc-item--prev .eo-arc-label,
+[data-theme="light"] .eo-arc-item--next .eo-arc-label { color: rgba(0,0,0,0.3); }
+
+/* ── Stage ── */
+.eo-stage {
+  position: relative;
+  z-index: 10;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;       /* horizontally centres the question wrap */
+  justify-content: flex-start;
+  width: 100%;
+  padding: 44px 24px 80px;
+  overflow-y: auto;
+}
+
+/* Multi-question pages share the same top anchor */
+.eo-stage--multi {
+  padding: 44px 24px 100px;
+}
+
+/* ── Question wrap + animations ── */
+.eo-question-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;   /* content left-aligned inside the centred container */
+  gap: 24px;
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;            /* belt-and-suspenders centring */
+  text-align: left;
+}
+
+.eo-question-wrap--multi {
+  max-width: 720px;
+  text-align: left;
+  margin: 0 auto;
+}
+
+.eo-question-wrap--enter {
+  animation: eo-enter 0.46s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.eo-question-wrap--exit {
+  animation: eo-exit 0.34s cubic-bezier(0.55, 0, 1, 0.45) both;
+  pointer-events: none;
+}
+
+/* Right-to-left slide */
+@keyframes eo-enter {
+  from {
+    opacity: 0;
+    transform: translateX(64px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes eo-exit {
+  from {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(-64px) scale(0.98);
+  }
+}
+
+/* ── Question category icon ── */
+.eo-q-icon-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Ring removed — hidden */
+.eo-q-icon-ring { display: none; }
+
+/* Clean circle with accent tint */
+.eo-q-icon {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: color-mix(in srgb, var(--q-color, #5271ff) 13%, transparent);
+  border: 1.5px solid color-mix(in srgb, var(--q-color, #5271ff) 40%, transparent);
+  color: var(--q-color, #5271ff);
+  animation: eo-icon-float 5s ease-in-out infinite;
+}
+
+@keyframes eo-icon-float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-6px); }
+}
+
+/* Light mode */
+[data-theme="light"] .eo-q-icon {
+  background: color-mix(in srgb, var(--q-color, #5271ff) 10%, white);
+  border-color: color-mix(in srgb, var(--q-color, #5271ff) 35%, transparent);
+}
+
+/* ── Question text ── */
+.eo-question {
+  font-size: clamp(28px, 4.5vw, 48px);
+  font-weight: 800;
+  color: #fff;
+  line-height: 1.18;
+  letter-spacing: -0.5px;
+  margin: 0;
+}
+
+.eo-hint {
+  font-size: 14px;
+  color: rgba(255,255,255,0.45);
+  margin: -16px 0 0;
+  line-height: 1.5;
+}
+
+/* ── Page label ── */
+.eo-page-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.35);
+  margin: -8px 0 0;
+}
+
+/* ── Questions layout ── */
+.eo-questions-solo {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+}
+
+/* Vertical stack for multi-question pages */
+.eo-questions-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  width: 100%;
+}
+
+/* ── Question block (compact, inside stack) ── */
+.eo-q-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  width: 100%;
+}
+
+.eo-q-block--solo {
+  align-items: flex-start;
+  width: 100%;
+}
+
+.eo-q-block-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  text-align: left;
+}
+
+.eo-q-block-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #fff;
+  margin: 0;
+  line-height: 1.3;
+}
+
+.eo-q-block-hint {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.4);
+  margin: 0;
+}
+
+/* Chips inside grid blocks — smaller + wrap tighter */
+.eo-q-block:not(.eo-q-block--solo) .eo-chips {
+  gap: 7px;
+}
+
+.eo-q-block:not(.eo-q-block--solo) .eo-chip {
+  padding: 9px 14px;
+  font-size: 13px;
+}
+
+/* ── Text input ── */
+.eo-text-group {
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+}
+
+.eo-text-input {
+  width: 100%;
+  font-size: 28px;
+  font-weight: 700;
+  font-family: var(--font-body);
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #fff;
+  text-align: left;
+  padding: 10px 0;
+  caret-color: var(--primary-400, #768aff);
+}
+
+.eo-text-input::placeholder {
+  color: rgba(255,255,255,0.2);
+}
+
+.eo-text-underline {
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  border-radius: 2px;
+  transition: background 0.2s;
+}
+
+.eo-text-group:focus-within .eo-text-underline {
+  background: linear-gradient(90deg, transparent, var(--primary-400, #768aff), transparent);
+}
+
+/* ── Name suggestion pills ── */
+.eo-name-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.eo-name-pill {
+  height: 32px;
+  padding: 0 16px;
+  background: rgba(255,255,255,0.05);
+  border: 1.5px solid rgba(255,255,255,0.14);
+  border-radius: 100px;
+  color: rgba(255,255,255,0.55);
+  font-size: 13px;
+  font-weight: 600;
+  font-family: var(--font-body);
+  cursor: pointer;
+  transition: all 0.18s;
+  white-space: nowrap;
+}
+
+.eo-name-pill:hover {
+  border-color: rgba(255,255,255,0.32);
+  color: #fff;
+  background: rgba(255,255,255,0.09);
+}
+
+.eo-name-pill--selected {
+  border-color: var(--primary-400, #7a8fff);
+  background: rgba(82,113,255,0.15);
+  color: #b8c5ff;
+}
+
+/* Nickname follow-up input — smaller */
+.eo-text-input--nick {
+  font-size: 20px !important;
+  margin-top: 16px;
+}
+
+/* ── Step badge ── */
+.eo-step-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 10px;
+  width: fit-content;
+  margin-bottom: 4px;
+}
+
+.eo-step-icon {
+  display: flex;
+  align-items: center;
+  /* colour applied inline via page colour */
+}
+
+.eo-step-title {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.42);
+  font-family: var(--font-body);
+}
+
+.eo-step-sep {
+  font-size: 11px;
+  color: rgba(255,255,255,0.2);
+  font-family: var(--font-body);
+}
+
+[data-theme="light"] .eo-step-badge {
+  background: rgba(0,0,0,0.04);
+  border-color: rgba(0,0,0,0.08);
+}
+[data-theme="light"] .eo-step-title { color: rgba(0,0,0,0.38); }
+[data-theme="light"] .eo-step-sep   { color: rgba(0,0,0,0.2);  }
+
+/* ── Chips ── */
+.eo-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: flex-start;
+  max-width: 700px;
+}
+
+.eo-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  /* The shared choice-pill look, the same as Personalisation's. */
+  background: var(--choice-bg);
+  border: 1.5px solid var(--choice-border);
+  border-radius: 100px;
+  color: var(--choice-text);
+  font-size: 14px;
+  font-weight: 600;
+  font-family: var(--font-body);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s cubic-bezier(0.34, 1.4, 0.64, 1);
+  user-select: none;
+}
+
+.eo-chip:hover {
+  background: rgba(255,255,255,0.13);
+  border-color: rgba(255,255,255,0.28);
+  color: #fff;
+  transform: translateY(-3px) scale(1.02);
+}
+
+/* Selected reads as a filled primary-400 chip rather than a tint of it —
+   at a glance it should be obvious which options are chosen. This chip is
+   where the shared --chosen-* tokens come from; every picked chip in both
+   apps now wears them. */
+.eo-chip--selected {
+  background: var(--chosen-bg);
+  border-color: var(--chosen-border);
+  color: var(--chosen-text);
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: var(--chosen-glow);
+}
+
+.eo-chip-icon {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  opacity: 0.8;
+}
+
+/* On the filled chip the icon rides the white text, not the brand colour */
+.eo-chip--selected .eo-chip-icon {
+  opacity: 1;
+  color: #fff;
+}
+
+.eo-chip-label {
+  line-height: 1;
+}
+
+/* ── Textarea ── */
+.eo-textarea {
+  width: 100%;
+  max-width: 560px;
+  background: rgba(255,255,255,0.05);
+  border: 1.5px solid rgba(255,255,255,0.12);
+  border-radius: 20px;
+  padding: 20px 24px;
+  font-size: 16px;
+  font-family: var(--font-body);
+  color: rgba(255,255,255,0.85);
+  outline: none;
+  resize: none;
+  line-height: 1.7;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.eo-textarea::placeholder {
+  color: rgba(255,255,255,0.2);
+}
+
+.eo-textarea:focus {
+  border-color: rgba(82, 113, 255, 0.5);
+  background: rgba(255,255,255,0.07);
+}
+
+/* ── Button row (Back + Continue) ── */
+.eo-btn-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  /* Stretches so Skip has somewhere to be pushed to, but stops at the same
+     560px the textarea does — the right-hand button should land on the
+     field's edge, not float out past it. */
+  align-self: stretch;
+  width: 100%;
+  max-width: 560px;
+}
+
+.eo-btn-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 13px 22px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.14);
+  border-radius: 12px;
+  color: rgba(255,255,255,0.55);
+  font-size: 15px;
+  font-weight: 600;
+  font-family: var(--font-body);
+  cursor: pointer;
+  transition: all 0.18s ease;
+  letter-spacing: -0.01em;
+}
+.eo-btn-back:hover {
+  background: rgba(255,255,255,0.09);
+  border-color: rgba(255,255,255,0.25);
+  color: rgba(255,255,255,0.85);
+}
+
+/* ── Continue button ── */
+.eo-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 32px;
+  background: var(--gradient-brand, linear-gradient(to right, #7C6CF8, #E879A0));
+  border: none;
+  border-radius: 12px;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  font-family: var(--font-body);
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.34, 1.4, 0.64, 1);
+  letter-spacing: -0.01em;
+  margin-top: 8px;
+  box-shadow: 0 4px 20px rgba(124, 108, 248, 0.35);
+}
+
+.eo-btn:hover {
+  opacity: 0.9;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(124, 108, 248, 0.5);
+}
+
+.eo-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 12px rgba(124, 108, 248, 0.3);
+}
+
+.eo-btn--disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+.eo-btn--finish {
+  box-shadow: 0 4px 24px rgba(124, 108, 248, 0.45);
+}
+
+.eo-btn--finish:hover {
+  box-shadow: 0 10px 36px rgba(124, 108, 248, 0.55);
+}
+
+/* ── Skip (steps where nothing is required) ──
+   Design-system text button. Deliberately the quietest control in the row:
+   Continue keeps the gradient, Back keeps its outline, and skipping stays
+   available without competing with either. margin-top matches .eo-btn so
+   the three sit on one line. */
+.btn.eo-btn-skip {
+  /* auto pushes it to the far right, leaving Back and the primary button
+     paired on the left. margin-top matches .eo-btn so all three sit level. */
+  margin: 8px 0 0 auto;
+  height: 45px;
+  padding: 0 16px;
+  font-size: 15px;
+  letter-spacing: -0.01em;
+}
+
+/* ── "Optional" eyebrow ──
+   Says the step can be passed over before the question is read, so the
+   Skip button below isn't the first hint. */
+.eo-optional-tag {
+  /* Pulls back against the wrap's 24px gap so it reads as the question's
+     eyebrow rather than a separate block. */
+  margin: 0 0 -14px;
+  padding: 5px 11px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(255, 255, 255, 0.42);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-family: var(--font-body);
+}
+[data-theme="light"] .eo-optional-tag {
+  border-color: rgba(0, 0, 0, 0.12);
+  background: rgba(0, 0, 0, 0.03);
+  color: rgba(0, 0, 0, 0.45);
+}
+
+/* ── Light mode ── */
+[data-theme="light"] .eo-root {
+  background:
+    radial-gradient(ellipse at 20% 10%, rgba(82, 113, 255, 0.2) 0%, transparent 45%),
+    radial-gradient(ellipse at 80% 85%, rgba(122, 92, 252, 0.15) 0%, transparent 45%),
+    linear-gradient(150deg, #eef0ff 0%, #f4f3ff 100%);
+}
+
+[data-theme="light"] .eo-question { color: #0a0c1a; }
+[data-theme="light"] .eo-hint { color: rgba(0,0,0,0.45); }
+
+[data-theme="light"] .eo-chip {
+  background: rgba(0,0,0,0.04);
+  border-color: rgba(0,0,0,0.1);
+  color: #333;
+}
+[data-theme="light"] .eo-chip:hover {
+  background: rgba(0,0,0,0.08);
+  color: #111;
+}
+[data-theme="light"] .eo-chip--selected {
+  background: rgba(82,113,255,0.12);
+  border-color: var(--primary-500);
+  color: var(--primary-600, #3d5cff);
+}
+
+[data-theme="light"] .eo-text-input { color: #0a0c1a; }
+[data-theme="light"] .eo-text-input::placeholder { color: rgba(0,0,0,0.25); }
+
+[data-theme="light"] .eo-textarea {
+  background: rgba(0,0,0,0.03);
+  border-color: rgba(0,0,0,0.1);
+  color: #1a1a1a;
+}
+
+
+/* Light theme keeps the gradient too — it's the brand, not a dark-mode
+   flourish. Only the text colour needs restating here. */
+[data-theme="light"] .eo-btn { color: #fff; }
+
+[data-theme="light"] .eo-counter { color: rgba(0,0,0,0.3); }
+[data-theme="light"] .eo-floater { color: rgba(82,113,255,0.15); }
+[data-theme="light"] .eo-page-label { color: rgba(0,0,0,0.35); }
+[data-theme="light"] .eo-q-block-title { color: #0a0c1a; }
+[data-theme="light"] .eo-q-block-hint { color: rgba(0,0,0,0.4); }
+
+/* ── Mobile ── */
+@media (max-width: 600px) {
+  .eo-topbar {
+    padding: 20px 20px;
+  }
+
+  .eo-question {
+    font-size: 26px;
+  }
+
+  .eo-text-input {
+    font-size: 22px;
+  }
+
+  /* Chips match the mobile app's onboarding (.ob-chip): 6px/12px padding,
+     11.5px medium, 6px gaps and a 13px icon. Signing up on a phone should
+     feel the same whichever of the two you came through. The selectors carry
+     the same weight as the multi-question rules above, which would otherwise
+     win inside this query on specificity alone. */
+  .eo-chips,
+  .eo-q-block:not(.eo-q-block--solo) .eo-chips {
+    gap: 6px;
+  }
+
+  .eo-chip,
+  .eo-q-block:not(.eo-q-block--solo) .eo-chip {
+    gap: 6px;
+    padding: 6px 12px;
+    border-width: 1px;
+    font-size: 11.5px;
+    font-weight: 500;
+  }
+
+  .eo-chip-icon svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  /* No hover lift on a touch screen — it only ever fires as a stuck state
+     after a tap. */
+  .eo-chip:hover { transform: none; }
+  .eo-chip:active { transform: scale(0.96); }
+
+  .eo-btn {
+    padding: 13px 30px;
+    font-size: 15px;
+  }
+
+  .eo-floaters {
+    display: none;
+  }
+
+  .eo-topbar { padding: 16px 20px 8px; }
+  .eo-arc-container { height: 140px; }
+  .eo-arc-label { display: none; }
+  .eo-arc-item--far-prev, .eo-arc-item--far-next { display: none; }
+  .eo-arc-item--current .eo-arc-icon { width: 60px; height: 60px; }
+
+  .eo-stage,
+  .eo-stage--multi {
+    padding: 28px 16px 80px;
+  }
+}
+
+/* ── "Other" detail field ──
+   The same underlined field as the name question, a size down so it reads
+   as a follow-up to the chips above rather than a question of its own. */
+.eo-other-group {
+  width: 100%;
+  max-width: 420px;
+  margin-top: 14px;
+}
+
+.eo-other-input {
+  font-size: clamp(15px, 1.35vw, 19px) !important;
+  font-weight: 600 !important;
+  padding: 6px 0 !important;
+}
+
+/* Three questions on one step: same layout, closer rhythm. */
+.eo-questions-grid--tight { gap: 22px; }
+.eo-questions-grid--tight .eo-q-block { gap: 11px; }
+.eo-questions-grid--tight .eo-q-block-title { font-size: clamp(16px, 1.35vw, 19px); }
+.eo-questions-grid--tight .eo-q-block-hint { margin-top: -3px; }
+.eo-questions-grid--tight .eo-other-group { margin-top: 10px; }
+
+/* ── Phones: one screen, top to bottom ──
+   The lockup, then the step trail with room for the first planet (it sits
+   above the trail's top edge), the question straight under it, and Back and
+   Continue together at the foot of the screen, as every other mobile step
+   has its actions. Only the current step is named: at this width the other
+   labels ran into each other. Shared word for word with the mobile app's
+   copy in cosmos-design-system.css. */
+@media (max-width: 600px) {
+  .eo-root {
+    height: 100dvh;
+    min-height: 0;
+  }
+
+  .eo-topbar {
+    padding: calc(env(safe-area-inset-top, 0px) + 14px) 20px 0;
+  }
+
+  /* A smaller lockup: on a phone the questions need the room. The size is
+     set inline from the component, so these win with !important. */
+  .eo-topbar .head-lockup { --hl-size: 15px !important; }
+  .eo-topbar .hm-lockup   { --hm-size: 15px !important; }
+
+  .eo-trail {
+    height: 118px;
+    margin-top: 26px;
+  }
+
+  .eo-trail-label { max-width: 34vw; font-size: 9px; }
+  .eo-trail-step:not(.eo-trail-step--active) .eo-trail-label { display: none; }
+
+  .eo-stage,
+  .eo-stage--multi {
+    padding: 8px 20px 0;
+    /* Scrolled questions fade out under the trail instead of being cut. */
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 16px);
+    mask-image: linear-gradient(to bottom, transparent 0, #000 16px);
+  }
+
+  .eo-question-wrap,
+  .eo-question-wrap--multi {
+    flex: 1 0 auto;
+    gap: 18px;
+  }
+
+  .eo-question { font-size: 24px; line-height: 1.22; }
+
+  /* Held at the foot of the screen: a page with three questions scrolls
+     under it rather than pushing the buttons out of reach. */
+  .eo-btn-row {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    margin-top: auto;
+    padding: 14px 0 calc(env(safe-area-inset-bottom, 0px) + 20px);
+    max-width: none;
+    gap: 10px;
+    background: linear-gradient(to bottom, rgba(4, 6, 16, 0) 0%, #040610 34%);
+  }
+
+  .eo-questions-grid--tight { gap: 18px; }
+  .eo-questions-grid--tight .eo-q-block { gap: 9px; }
+
+  .eo-btn-back,
+  .eo-btn,
+  .eo-btn-skip,
+  .btn.eo-btn-skip {
+    height: 50px;
+    margin: 0;
+    justify-content: center;
+  }
+
+  .eo-btn-back { padding: 0 18px; flex-shrink: 0; }
+  .eo-btn { flex: 1; padding: 0 16px; }
+  .eo-btn-skip,
+  .btn.eo-btn-skip { padding: 0 6px; flex-shrink: 0; }
+}
