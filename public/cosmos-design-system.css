@@ -8635,20 +8635,20 @@ a.pp-pin-btn { display: inline-flex; align-items: center; justify-content: cente
    The layer's opacity is the one number that decides how visible they are. */
 :root[data-platform="mobile"] .chat-roses {
   position: absolute;
-  top: env(safe-area-inset-top, 0px);
-  left: 0;
-  right: 0;
-  height: 220px;
+  inset: 0;
   z-index: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   overflow: hidden;
   pointer-events: none;
   color: #e9b8d6;
-  opacity: 0.065;
-  -webkit-mask-image: linear-gradient(180deg, #000 35%, transparent 100%);
-          mask-image: linear-gradient(180deg, #000 35%, transparent 100%);
+  opacity: 0.03;
   animation: chat-roses-in 0.9s ease;
 }
-:root[data-platform="mobile"] .chat-roses > span { position: absolute; display: block; line-height: 0; }
+/* One rose, large and barely there: it sets the room, it never takes the eye. */
+:root[data-platform="mobile"] .chat-roses > span { display: block; line-height: 0; transform: rotate(-10deg); }
+:root[data-platform="mobile"] .chat-roses svg { width: min(115vw, 520px); height: auto; }
 @keyframes chat-roses-in { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
   :root[data-platform="mobile"] .chat-roses { animation: none; }
